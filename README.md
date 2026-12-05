@@ -7,8 +7,8 @@
 Нужны Linux и Python 3.11 или новее. Используется стандартная библиотека.
 
 ```bash
-python -m second_chance demo
-python -m unittest discover -s tests -v
+python3 -m second_chance demo
+python3 -m unittest discover -s tests -v
 ```
 
 Демо работает с моками Telegram, DeepSeek и ЮKassa. В первом магазине чужой аккаунт получает отказ, владелец подтверждает согласие и получает напоминание. На ответ «Давайте продолжим оплату» бот выдаёт исходную ссылку. Затем мок меняет статус на `succeeded`, и бот подтверждает оплату без ссылки. Во втором магазине заказ с тем же номером привязан к другому платежу со статусом `canceled`.
@@ -42,11 +42,11 @@ read -r -p 'ID существующего тестового платежа: ' P
 read -r -p 'Числовой Telegram ID тестового покупателя: ' OWNER_INPUT
 read -r -p 'Дедлайн оплаты в ISO 8601 с часовым поясом: ' DEADLINE_INPUT
 
-python -m second_chance register \
+python3 -m second_chance register \
   --shop "$SHOP_KEY_INPUT" --order "$ORDER_INPUT" --payment "$PAYMENT_INPUT" \
   --owner "$OWNER_INPUT" --expires-at "$DEADLINE_INPUT"
 
-python -m second_chance bot
+python3 -m second_chance bot
 ```
 
 `register` печатает приглашение для владельца заказа. Бот использует long polling, поэтому для прогона нужен тестовый бот без активного webhook и без второго опросчика. Откройте приглашение тестовым аккаунтом, включите напоминание и ответьте «Давайте продолжим оплату». Сверьте, что кнопка ведёт на исходную страницу того же тестового платежа. Повторите проверку с чужим аккаунтом и после отписки.
