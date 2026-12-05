@@ -1,0 +1,14 @@
+{
+  "books": {
+    "label": "Книжная",
+    "mcp_token_env": "YOOKASSA_MCP_TOKEN_BOOKS",
+    "max_payment_age_seconds": 600,
+    "reminder_delay_seconds": 60
+  },
+  "plants": {
+    "label": "Рассада",
+    "mcp_token_env": "YOOKASSA_MCP_TOKEN_PLANTS",
+    "max_payment_age_seconds": 600,
+    "reminder_delay_seconds": 60
+  }
+}

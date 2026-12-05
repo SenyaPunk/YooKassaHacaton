@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+state/
+shops.local.json
+*.sqlite*
+*.db
+*.db-*
+*.db.lock
+*.log
