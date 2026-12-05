@@ -11,7 +11,7 @@ from second_chance.policy import classification_phrase
 
 
 MAX_RESPONSE = 512 * 1024
-MCP_URL = "https://mcp.yookassa.ru"
+MCP_URL = "https://mcp.yookassa.ru/hackathon"
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 MODEL = re.compile(r"deepseek-(?:v4(?:\.1)?-)?flash(?:-[a-zA-Z0-9.-]+)?")
 TELEGRAM_TOKEN = re.compile(r"[0-9]+:[A-Za-z0-9_-]+")

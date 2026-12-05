@@ -60,7 +60,7 @@ class AdapterTests(unittest.TestCase):
         for request, uuid, token in zip(http.requests, (PAYMENT_A, PAYMENT_B),
                                         ("fixture-alpha", "fixture-beta"), strict=True):
             endpoint, body, headers, options = request
-            self.assertEqual(endpoint, "https://mcp.yookassa.ru")
+            self.assertEqual(endpoint, "https://mcp.yookassa.ru/hackathon")
             self.assertEqual(body["method"], "tools/call")
             self.assertEqual(body["params"], {"name": "get_payment", "arguments": {"id": uuid}})
             self.assertEqual(options["rpc_id"], body["id"])
